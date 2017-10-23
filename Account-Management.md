@@ -61,7 +61,7 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 401  | Invalid Token  |
+| 401  | Invalid Activate Token  |
 | 500  | Internal Server Error  |
 
 ## Request Activation Link
@@ -126,7 +126,7 @@ none
 | Status Code  | Type |
 | ------------- | ------------- |
 | 400  | Malformed Request  |
-| 401  | Invalid Token  |
+| 401  | Invalid Auth Token  |
 | 404  | User Resource Does Not Exist  |
 | 409  | Account Already Inactive  |
 | 500  | Internal Server Error  |
