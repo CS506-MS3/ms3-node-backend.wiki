@@ -9,6 +9,7 @@
 }
 ```
 # PropertySummary
+```
 {
   id: number;
   title: string;
@@ -17,3 +18,4 @@
   thumbnail: string (uri);
   pricePerMonth: number;
 }
+```
