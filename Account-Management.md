@@ -30,8 +30,8 @@
 | Status Code  | Type |
 | ------------- | ------------- |
 | 400  | Missing E-mail/Password/Notification  |
-| 409  | Account Exists (Active/Inactive)  |
-| 500  | Internal Server Error |
+| 409  | Account Already Exist  |
+| 500  | Internal Server Error  |
 
 ## Activate
 ### Protocol
@@ -123,6 +123,8 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 400  | Malformed Request / Account Already Inactive  |
+| 400  | Malformed Request  |
 | 401  | Invalid Token  |
+| 404  | User Resource Does Not Exist  |
+| 409  | Account Already Inactive  | 
 | 500  | Internal Server Error  |
