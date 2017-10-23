@@ -91,15 +91,16 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 403  | Account Already Active  |
-| 404  | Account Not Found  |
+| 403  | Account Already Active |
+| 404  | Account Not Found |
+| 500  | Internal Server Error |
 
 ## Deactivate
 ### Protocol
 
 | Element  | Data |
 | ------------- | ------------- |
-| url  | ```/users/${id}/deactivate```  |
+| url  | ```/users/${id}/deactivate``` |
 | method  | PUT  |
 | headers  | Authorization  |
 
@@ -122,6 +123,6 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 400  | Missing E-mail / Wrong Format / Account Already Inactive |
-| 401  | Invalid Token |
-| 500  | Internal Server Error |
+| 400  | Malformed Request / Account Already Inactive  |
+| 401  | Invalid Token / Token - E-mail Mismatch  |
+| 500  | Internal Server Error  |
