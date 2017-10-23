@@ -10,7 +10,7 @@ _**\* Admin Endpoints defined on [Apiary](https://app.apiary.io/ms3admin/editor)
 ## API Status
 Status types : 
 * NOT_DEFINED: Documentation does not exist
-* DEFINED\<name\>: Documentation written but needs confirmation from <name>
+* DEFINED\<name\>: Documentation written but needs confirmation from \<name\>
 * CONFIRMED: Documentation confirmed
 
 
