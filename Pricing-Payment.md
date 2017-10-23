@@ -6,7 +6,7 @@
 | ------------- | ------------- |
 | url  | ```/pricing```  |
 | method  | GET  |
-| headers  | Authorization  |
+| headers  | none  |
 
 ### Request Body
 none
@@ -21,8 +21,7 @@ Pricing[]
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 403  | Account Already Active  |
-| 404  | Account Not Found  |
+| 500  | Internal Server Error  |
 
 ## Get Payment
 ### Protocol
@@ -50,4 +49,7 @@ Pricing[]
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 403  | Stripe Token Invalid / Access Exists  |
+| 400  | Malformed Request  |
+| 401  | Invalid Token  |
+| 403  | Invalid Stripe Token  |
+| 409  | Requested Access Type Already Active  |
