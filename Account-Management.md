@@ -29,8 +29,8 @@
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 400  | Missing E-mail/Password/Notification  |
-| 409  | Account Already Exist  |
+| 400  | Malformed Request  |
+| 409  | Account Already Exists  |
 | 500  | Internal Server Error  |
 
 ## Activate
@@ -61,7 +61,8 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 400  | Invalid Token  |
+| 401  | Invalid Token  |
+| 500  | Internal Server Error  |
 
 ## Request Activation Link
 ### Protocol
@@ -93,6 +94,7 @@ none
 | ------------- | ------------- |
 | 400  | Malformed Request  |
 | 404  | Account Not Found  |
+| 409  | Account Already Active  |
 | 500  | Internal Server Error  |
 
 ## Deactivate
