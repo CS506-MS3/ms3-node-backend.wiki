@@ -91,9 +91,9 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 403  | Account Already Active |
-| 404  | Account Not Found |
-| 500  | Internal Server Error |
+| 400  | Malformed Request  |
+| 404  | Account Not Found  |
+| 500  | Internal Server Error  |
 
 ## Deactivate
 ### Protocol
@@ -126,5 +126,5 @@ none
 | 400  | Malformed Request  |
 | 401  | Invalid Token  |
 | 404  | User Resource Does Not Exist  |
-| 409  | Account Already Inactive  | 
+| 409  | Account Already Inactive  |
 | 500  | Internal Server Error  |
