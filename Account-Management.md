@@ -31,7 +31,7 @@
 | ------------- | ------------- |
 | 400  | Missing E-mail/Password/Notification  |
 | 409  | Account Exists (Active/Inactive)  |
-| 500  | Server Error |
+| 500  | Internal Server Error |
 
 ## Activate
 ### Protocol
@@ -123,4 +123,5 @@ none
 | Status Code  | Type |
 | ------------- | ------------- |
 | 400  | Missing E-mail / Wrong Format / Account Already Inactive |
-| 401  | Token Invalid  |
+| 401  | Token Invalid |
+| 500  | Internal Server Error |
