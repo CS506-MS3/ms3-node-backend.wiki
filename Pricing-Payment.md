@@ -50,6 +50,6 @@ Pricing[]
 | Status Code  | Type |
 | ------------- | ------------- |
 | 400  | Malformed Request  |
-| 401  | Invalid Token  |
+| 401  | Invalid Auth Token  |
 | 403  | Invalid Stripe Token  |
 | 409  | Requested Access Type Already Active  |
