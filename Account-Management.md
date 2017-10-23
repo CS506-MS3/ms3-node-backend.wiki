@@ -122,5 +122,5 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 400  | Missing E-mail / Wrong Format |
+| 400  | Missing E-mail / Wrong Format / Account Already Inactive |
 | 401  | Token Invalid  |
