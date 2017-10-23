@@ -1,0 +1,125 @@
+# Account Sign-up / Activate / Request Activation Link / Deactivate
+## Sign Up
+### Protocol
+
+| Element  | Data |
+| ------------- | ------------- |
+| url  | ```/users```  |
+| method  | POST  |
+| headers  | none  |
+
+### Request Body
+```
+{
+  email: string;
+  password: string;
+  phoneNumber?: string;
+  notification: boolean;
+}
+```
+### Response Body
+#### 201
+```
+{
+  message: "Created"
+}
+```
+
+### Errors
+
+| Status Code  | Type |
+| ------------- | ------------- |
+| 400  | Missing E-mail/Password/Notification  |
+| 409  | Account Exists (Active/Inactive)  |
+| 500  | Server Error |
+
+## Activate
+### Protocol
+
+| Element  | Data |
+| ------------- | ------------- |
+| url  | ```/activate?token=${token}```  |
+| method  | GET  |
+| headers  | none  |
+
+### Request Body
+none
+
+### Response Body
+#### 200
+```
+{
+  token: string;
+  user: {
+    email: string;
+    wishlist: PropertySummary[];
+  }
+}
+```
+
+### Errors
+
+| Status Code  | Type |
+| ------------- | ------------- |
+| 400  | Invalid Token  |
+
+## Request Activation Link
+### Protocol
+
+| Element  | Data |
+| ------------- | ------------- |
+| url  | ```/reactivate```  |
+| method  | POST  |
+| headers  | none  |
+
+### Request Body
+```
+{
+  email: string;
+}
+```
+
+### Response Body
+#### 200
+```
+{
+  message: "E-mail Sent"
+}
+```
+
+### Errors
+
+| Status Code  | Type |
+| ------------- | ------------- |
+| 403  | Account Already Active  |
+| 404  | Account Not Found  |
+
+## Deactivate
+### Protocol
+
+| Element  | Data |
+| ------------- | ------------- |
+| url  | ```/users/${id}/deactivate```  |
+| method  | PUT  |
+| headers  | Authorization  |
+
+### Request Body
+```
+{
+  email: string;
+}
+```
+
+### Response Body
+#### 200
+```
+{
+  message: "Deactivated"
+}
+```
+
+### Errors
+
+| Status Code  | Type |
+| ------------- | ------------- |
+| 401  | Token Invalid  |
