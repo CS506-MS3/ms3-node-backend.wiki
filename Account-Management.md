@@ -122,4 +122,5 @@ none
 
 | Status Code  | Type |
 | ------------- | ------------- |
+| 400  | Missing E-mail / Wrong Format |
 | 401  | Token Invalid  |
