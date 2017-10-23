@@ -30,8 +30,9 @@
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 401  | E-mail/Password Pair does not exist  |
-| 403  | Account Inactive |
+| 401  | E-mail/Password Pair Does Not Exist  |
+| 403  | Account Inactive / Account In Blacklist  |
+| 500  | Internal Server Error  |
 
 ## Sign Out
 ### Protocol
