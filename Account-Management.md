@@ -115,7 +115,7 @@ none
 #### 200
 ```
 {
-  message: "Deactivated"
+  active: false
 }
 ```
 
@@ -124,5 +124,5 @@ none
 | Status Code  | Type |
 | ------------- | ------------- |
 | 400  | Malformed Request / Account Already Inactive  |
-| 401  | Invalid Token / Token - E-mail Mismatch  |
+| 401  | Invalid Token  |
 | 500  | Internal Server Error  |
