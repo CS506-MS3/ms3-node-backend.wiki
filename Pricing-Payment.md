@@ -14,7 +14,9 @@ none
 ### Response Body
 #### 200
 ```
-Pricing[]
+{
+    Pricing[]
+}
 ```
 
 ### Errors
@@ -37,13 +39,22 @@ Pricing[]
 {
   stripeToken: string;
   id: number;
-  count: number;
+  type: string;
 }
 ```
 
 ### Response Body
 #### 200
-```{}```
+```
+{
+  token: string;
+  user: {
+    email: string;
+    wishlist: PropertySummary[];
+    ...
+  }
+}
+```
 
 ### Errors
 
@@ -53,3 +64,4 @@ Pricing[]
 | 401  | Invalid Auth Token  |
 | 403  | Invalid Stripe Token  |
 | 409  | Requested Access Type Already Active  |
+| 500  | Internal Server Error  |
