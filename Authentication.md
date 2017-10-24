@@ -16,6 +16,7 @@
 }
 ```
 ### Response Body
+#### 200
 ```
 {
   token: string;
@@ -47,6 +48,7 @@
 none
 
 ### Response Body
+#### 200
 ```
 {
   message: 'Success'
