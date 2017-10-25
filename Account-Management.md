@@ -13,7 +13,7 @@
 {
   email: string;
   password: string;
-  phoneNumber?: string;
+  phone?: string;
   notification: boolean;
 }
 ```
