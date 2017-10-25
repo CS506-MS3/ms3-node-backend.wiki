@@ -109,7 +109,7 @@ none
 ### Request Body
 ```
 {
-  email: string;
+  password: string;
 }
 ```
 
