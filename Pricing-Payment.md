@@ -38,7 +38,6 @@ none
 ```
 {
   stripeToken: string;
-  id: number;
   type: string;
   count: number;
 }
