@@ -25,7 +25,7 @@ none
 | ------------- | ------------- |
 | 500  | Internal Server Error  |
 
-## Get Payment
+## Make Payment
 ### Protocol
 
 | Element  | Data |
@@ -40,6 +40,7 @@ none
   stripeToken: string;
   id: number;
   type: string;
+  count: number;
 }
 ```
 
