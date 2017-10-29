@@ -62,6 +62,7 @@ none
 | Status Code  | Type |
 | ------------- | ------------- |
 | 401  | Invalid Activate Token  |
+| 409  | Account Already Activated  |
 | 500  | Internal Server Error  |
 
 ## Request Activation Link
