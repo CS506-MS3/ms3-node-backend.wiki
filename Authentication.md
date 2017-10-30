@@ -31,8 +31,9 @@
 
 | Status Code  | Type |
 | ------------- | ------------- |
-| 401  | E-mail/Password Pair Does Not Exist  |
-| 403  | Account Inactive / Account In Blacklist  |
+| 400  | Malformed Request  |
+| 401  | Invalid Email/Password Combo  |
+| 403  | Account Inactive  |
 | 500  | Internal Server Error  |
 
 ## Sign Out
