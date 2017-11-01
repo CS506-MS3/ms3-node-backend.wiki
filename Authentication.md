@@ -55,3 +55,30 @@ none
   message: 'Success'
 }
 ```
+
+## Get Employee Auth Token For Testing
+### Protocol
+
+| Element  | Data |
+| ------------- | ------------- |
+| url  | ```/auth```  |
+| method  | GET  |
+| headers  | none  |
+
+### Request Body
+none
+
+### Response Body
+#### 200
+```
+{
+  message : "This is an employee auth token for testing only.";
+  token : string;
+}
+```
+
+### Errors
+
+| Status Code  | Type |
+| ------------- | ------------- |
+| 500  | Internal Server Error  |
