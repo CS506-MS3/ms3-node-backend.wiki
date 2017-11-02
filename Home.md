@@ -2,7 +2,7 @@
 ## Server Endpoints
 | Stage | URL |
 | ----- | --- |
-| Staging | ? |
+| Staging | https://www.madisons3.com/api |
 | Production | ? |
 
 _**\* Admin Endpoints defined on [Apiary](https://app.apiary.io/ms3admin/editor)**_
