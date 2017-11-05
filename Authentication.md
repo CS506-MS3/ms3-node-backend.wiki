@@ -1,84 +1,173 @@
 # Authentication
+# Authentication
 ## Sign In
-### Protocol
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/auth```  |
-| method  | POST  |
-| headers  | none  |
+### URL
+```/api/auth```
+
+### Method
+```POST```
+
+### URL Params
+```None```
+
+### Header
+```None```
 
 ### Request Body
+
+| Key            | Required | Description         | 
+| -------------- | -------- | ------------------- |
+| ```email```    | Yes      | Account Email       |
+| ```password``` | Yes      | Account Password    |
+
+###### Example
 ```
 {
-  email: string;
-  password: string;
+  "email": "foobar@wisc.edu",
+  "password": "foobar"
 }
 ```
-### Response Body
-#### 200
+### Response On Success
+###### Code
+```200 OK```
+
+###### Content Example
 ```
 {
-  token: string;
-  user: {
-    email: string;
-    wishlist: PropertySummary[];
+  "token": "foo123bar.foobar123.123foobar",
+  "user": {
+    "email": "foobar@wisc.edu",
+    "id": "123456789",
+    "wishlist": [
+    	{
+       	"id": 123,
+          "start_date": "2013-05-14T00:01:00.234Z",
+          "city": "Madison",
+          "duration": "6 month",
+          "price": 1234.5,
+          "title": "Sample Title",
+          "photo_link": "http://link-to-photo"
+       },
+       {
+          "id": 124,
+          "start_date": "2013-05-14T00:01:00.234Z",
+          "city": "Madison",
+          "duration": "1 year",
+          "price": 1234.5,
+          "title": "Sample Title 2",
+          "photo_link": "http://link-to-photo"
+    	}
+    ]
   }
 }
 ```
 
-### Errors
+### Response On Error
+###### Code
+```400 Bad Request```
 
-| Status Code  | Type |
-| ------------- | ------------- |
-| 400  | Malformed Request  |
-| 401  | Invalid Email/Password Combo  |
-| 403  | Account Inactive  |
-| 500  | Internal Server Error  |
+###### Content Example
+```
+{
+    "message": "Malformed Request"
+}
+```
+
+###### Code
+```401 Unauthorized```
+
+###### Content Example
+```
+{
+    "message": "Invalid Email/Password Combo"
+}
+```
+
+###### Code
+```403 Forbidden```
+
+###### Content Example
+```
+{
+    "message": "Inactive account"
+}
+```
+
+###### Code
+```500 Internal Server Error```
+
+###### Content Example
+```
+{
+    "message": "Internal Server Error"
+}
+```
 
 ## Sign Out
-### Protocol
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/auth```  |
-| method  | DELETE  |
-| headers  | Authorization  |
+### URL
+```/api/auth```
+
+### Method
+```DELETE```
+
+### URL Params
+```None```
+
+### Header
+
+| Key            | Required | Description         | 
+| -------------- | -------- | ------------------- |
+| ```token```    | Yes      | Authorization Token |
 
 ### Request Body
-none
+```None```
 
-### Response Body
-#### 200
-```
-{
-  message: 'Success'
-}
-```
+### Response On Success
+###### Code
+```204 No Content```
+
+### Response On Error
+###### Code
+```204 No Content```
+
 
 ## Get Employee Auth Token For Testing
-### Protocol
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/auth```  |
-| method  | GET  |
-| headers  | none  |
+### URL
+```/api/auth```
+
+### Method
+```Get```
+
+### URL Params
+```None```
+
+### Header
+```None```
 
 ### Request Body
-none
+```None```
 
-### Response Body
-#### 200
+### Response On Success
+###### Code
+```200 OK```
+
+###### Content Example
 ```
 {
-  message : "This is an employee auth token for testing only.";
-  token : string;
+    "message": "This is an employee auth token for testing only.",
+    "token": "foo123bar.foobar123.123foobar"
 }
 ```
+### Response On Error
+###### Code
+```500 Internal Server Error```
 
-### Errors
-
-| Status Code  | Type |
-| ------------- | ------------- |
-| 500  | Internal Server Error  |
+###### Content Example
+```
+{
+    "message": "Internal Server Error"
+}
+```
