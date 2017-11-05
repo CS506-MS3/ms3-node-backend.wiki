@@ -15,10 +15,10 @@
 
 ### Request Body
 
-| Key            | Required | Description         | 
-| -------------- | -------- | ------------------- |
-| ```email```    | Yes      | Account Email       |
-| ```password``` | Yes      | Account Password    |
+| Key            | Type     | Required | Description      | 
+| -------------- | -------- | -------- | ---------------- |
+| ```email```    | String   | Yes      | Account Email    |
+| ```password``` | String   | Yes      | Account Password |
 
 ###### Example
 ```
