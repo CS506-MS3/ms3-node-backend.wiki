@@ -40,20 +40,20 @@
     "id": "123456789",
     "wishlist": [
     	{
-       	"id": 123,
+       	"id": "123",
           "start_date": "2013-05-14T00:01:00.234Z",
           "city": "Madison",
           "duration": "6 month",
-          "price": 1234.5,
+          "price": "1234.5",
           "title": "Sample Title",
           "photo_link": "http://link-to-photo"
        },
        {
-          "id": 124,
+          "id": "124",
           "start_date": "2013-05-14T00:01:00.234Z",
           "city": "Madison",
           "duration": "1 year",
-          "price": 1234.5,
+          "price": "1234.5",
           "title": "Sample Title 2",
           "photo_link": "http://link-to-photo"
     	}
