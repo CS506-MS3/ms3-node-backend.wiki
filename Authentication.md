@@ -40,7 +40,7 @@
          "id": "123456789",
          "wishlist": [
               {
-       	         "id": "123",
+       	           "id": "123",
                    "start_date": "2013-05-14T00:01:00.234Z",
                    "city": "Madison",
                    "duration": "6 month",
