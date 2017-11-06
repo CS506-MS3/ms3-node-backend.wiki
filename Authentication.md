@@ -34,31 +34,31 @@
 ###### Content Example
 ```
 {
-  "token": "foo123bar.foobar123.123foobar",
-  "user": {
-    "email": "foobar@wisc.edu",
-    "id": "123456789",
-    "wishlist": [
-    	{
-       	"id": "123",
-          "start_date": "2013-05-14T00:01:00.234Z",
-          "city": "Madison",
-          "duration": "6 month",
-          "price": "1234.5",
-          "title": "Sample Title",
-          "photo_link": "http://link-to-photo"
-       },
-       {
-          "id": "124",
-          "start_date": "2013-05-14T00:01:00.234Z",
-          "city": "Madison",
-          "duration": "1 year",
-          "price": "1234.5",
-          "title": "Sample Title 2",
-          "photo_link": "http://link-to-photo"
-    	}
-    ]
-  }
+    "token": "foo123bar.foobar123.123foobar",
+    "user": {
+         "email": "foobar@wisc.edu",
+         "id": "123456789",
+         "wishlist": [
+              {
+       	         "id": "123",
+                   "start_date": "2013-05-14T00:01:00.234Z",
+                   "city": "Madison",
+                   "duration": "6 month",
+                   "price": "1234.5",
+                   "title": "Sample Title",
+                   "photo_link": "http://link-to-photo"
+              },
+              {
+                   "id": "124",
+                   "start_date": "2013-05-14T00:01:00.234Z",
+                   "city": "Madison",
+                   "duration": "1 year",
+                   "price": "1234.5",
+                   "title": "Sample Title 2",
+                   "photo_link": "http://link-to-photo"
+              }   
+         ]
+    }
 }
 ```
 
@@ -138,7 +138,7 @@
 ```/api/auth```
 
 ### Method
-```Get```
+```GET```
 
 ### URL Params
 ```None```
