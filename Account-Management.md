@@ -1,133 +1,336 @@
 # Account Sign-up / Activate / Request Activation Link / Deactivate
-## Sign Up
-### Protocol
+## Sign-up
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/users```  |
-| method  | POST  |
-| headers  | none  |
+### URL
+```/api/users```
+
+### URL Params
+```None```
+
+### Method
+```POST```
+
+### Header
+```None```
 
 ### Request Body
+
+| Key                | Type     | Required | Description               | 
+| ------------------ | -------- | -------- | ------------------------- |
+| ```email```        | String   | Yes      | Account Email             |
+| ```password```     | String   | Yes      | Account Password          |
+| ```marketing```    | Boolean  | Yes      | Receive Marketing Emails? |
+| ```phone```        | Integer  | No       | User Phone Number         |
+
+###### Example
 ```
 {
-  email: string;
-  password: string;
-  phone?: string;
-  notification: boolean;
-}
-```
-### Response Body
-#### 201
-```
-{
-  message: "Created"
+    "email": "foobar@wisc.edu",
+    "password": "foobar",
+    "notification": {
+        "marketing": true
+    },
+    "phone": 123456
 }
 ```
 
-### Errors
+### Response On Success
+###### Code
+```201 Created```
 
-| Status Code  | Type |
-| ------------- | ------------- |
-| 400  | Malformed Request  |
-| 409  | Account Already Exists  |
-| 500  | Internal Server Error  |
+###### Content Example
+```
+{
+    "message": "Created"
+}
+```
+### Response On Error
+###### Code
+```400 Bad Request```
+
+###### Content Example
+```
+{
+    "message": "Malformed Request"
+}
+```
+
+###### Code
+```409 Conflict```
+
+###### Content Example
+```
+{
+    "message": "Account Already Exists"
+}
+```
+
+###### Code
+```500 Internal Server Error```
+
+###### Content Example
+```
+{
+    "message": "Internal Server Error"
+}
+```
 
 ## Activate
-### Protocol
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/activate?token=${token}```  |
-| method  | GET  |
-| headers  | none  |
+### URL
+```/api/activate?token=${token}```
+
+### URL Params
+```None```
+
+### Method
+```GET```
+
+### Header
+```None```
 
 ### Request Body
-none
+```None```
 
-### Response Body
-#### 200
+### Response On Success
+###### Code
+```200 OK```
+
+###### Content Example
 ```
 {
-  token: string;
-  user: {
-    email: string;
-    wishlist: PropertySummary[];
-  }
+    "token": "foo123bar.foobar123.123foobar",
+    "user": {
+         "email": "foobar@wisc.edu",
+         "id": "123456789",
+         "wishlist": [
+              {
+                   "id": "123",
+                   "start_date": "2013-05-14T00:01:00.234Z",
+                   "city": "Madison",
+                   "duration": "6 month",
+                   "price": "1234.5",
+                   "title": "Sample Title",
+                   "photo_link": "http://link-to-photo"
+              },
+              {
+                   "id": "124",
+                   "start_date": "2013-05-14T00:01:00.234Z",
+                   "city": "Madison",
+                   "duration": "1 year",
+                   "price": "1234.5",
+                   "title": "Sample Title 2",
+                   "photo_link": "http://link-to-photo"
+              }   
+         ]
+    }
 }
 ```
 
-### Errors
+### Response On Error
+###### Code
+```401 Unauthorized```
 
-| Status Code  | Type |
-| ------------- | ------------- |
-| 401  | Invalid Activate Token  |
-| 409  | Account Already Activated  |
-| 500  | Internal Server Error  |
+###### Content Example
+```
+{
+    "message": "Invalid Auth Token"
+}
+```
+
+###### Code
+```409 Conflict```
+
+###### Content Example
+```
+{
+    "message": "Account Already Active"
+}
+```
+
+###### Code
+```500 Internal Server Error```
+
+###### Content Example
+```
+{
+    "message": "Internal Server Error"
+}
+```
 
 ## Request Activation Link
-### Protocol
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/reactivate```  |
-| method  | POST  |
-| headers  | none  |
+### URL
+```/api/reactivate```
+
+### URL Params
+```None```
+
+### Method
+```POST```
+
+### Header
+```None```
 
 ### Request Body
+
+| Key                | Type     | Required | Description               | 
+| ------------------ | -------- | -------- | ------------------------- |
+| ```email```        | String   | Yes      | Account Email             |
+
+###### Example
 ```
 {
-  email: string;
+    "email": "foobar@wisc.edu"
 }
 ```
 
-### Response Body
-#### 200
+### Response On Success
+###### Code
+```200 OK```
+
+###### Content Example
 ```
 {
-  message: "E-mail Sent"
+    "message": "Activation Email Sent"
 }
 ```
 
-### Errors
+### Response On Error
+###### Code
+```400 Bad Request```
 
-| Status Code  | Type |
-| ------------- | ------------- |
-| 400  | Malformed Request  |
-| 404  | Account Not Found  |
-| 409  | Account Already Active  |
-| 500  | Internal Server Error  |
+###### Content Example
+```
+{
+    "message": "Malformed Request"
+}
+```
+
+###### Code
+```404 Not Found```
+
+###### Content Example
+```
+{
+    "message": "User Resource Does Not Exist"
+}
+```
+
+###### Code
+```409 Conflict```
+
+###### Content Example
+```
+{
+    "message": "Account Already Active"
+}
+```
+
+###### Code
+```500 Internal Server Error```
+
+###### Content Example
+```
+{
+    "message": "Internal Server Error"
+}
+```
 
 ## Deactivate
-### Protocol
 
-| Element  | Data |
-| ------------- | ------------- |
-| url  | ```/users/${id}/deactivate``` |
-| method  | PUT  |
-| headers  | Authorization  |
+### URL
+```/api/users/${id}/deactivate```
+
+### URL Params
+| Param      | Description         | 
+| ---------- | ------------------- |
+| ```id```   | User Entity id      |
+
+### Method
+```PUT```
+
+### Header
+
+| Key            | Required | Description         | 
+| -------------- | -------- | ------------------- |
+| ```token```    | Yes      | Authorization Token |
 
 ### Request Body
+
+| Key            | Type     | Required | Description      | 
+| -------------- | -------- | -------- | ---------------- |
+| ```password``` | String   | Yes      | Account Password |
+
+###### Example
 ```
 {
-  password: string;
+    "password": "foobar"
 }
 ```
 
-### Response Body
-#### 200
+### Response On Success
+###### Code
+```200 OK```
+
+###### Content Example
 ```
 {
-  active: false
+    "active": false
+}
+```
+### Response On Error
+###### Code
+```400 Bad Request```
+
+###### Content Example
+```
+{
+    "message": "Malformed Request"
 }
 ```
 
-### Errors
+###### Code
+```401 Unauthorized```
 
-| Status Code  | Type |
-| ------------- | ------------- |
-| 400  | Malformed Request  |
-| 401  | Invalid Auth Token  |
-| 404  | User Resource Does Not Exist  |
-| 409  | Account Already Inactive  |
-| 500  | Internal Server Error  |
+###### Content Example
+```
+{
+    "message": "Invalid Auth Token"
+}
+```
+```
+{
+    "message": "Invalid Email/Password Combo"
+}
+```
+
+###### Code
+```404 Not Found```
+
+###### Content Example
+```
+{
+    "message": "User Resource Does Not Exist"
+}
+```
+
+###### Code
+```409 Conflict```
+
+###### Content Example
+```
+{
+    "message": "Account Already Inactive"
+}
+```
+
+###### Code
+```500 Internal Server Error```
+
+###### Content Example
+```
+{
+    "message": "Internal Server Error"
+}
+```
