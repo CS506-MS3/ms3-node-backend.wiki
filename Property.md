@@ -14,6 +14,8 @@
 | -------------- | -------- | ------------------- |
 | ```token```    | Yes      | Authorization Token |
 
+### Request Body
+
 ### Response On Error
 ###### Code
 ```400 Bad Request```
@@ -25,7 +27,6 @@
 }
 ```
 
-### Response On Error
 ###### Code
 ```401 Invalid Token```
 
